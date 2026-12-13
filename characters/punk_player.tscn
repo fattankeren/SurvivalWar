@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assetMantep/3d/characters/full/Swat.fbx" id="1_base_model"]
+
+[node name="PunkPlayer" type="Node3D"]
+
+[node name="CharacterModel" parent="." instance=ExtResource("1_base_model")]
