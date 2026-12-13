@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://drhtd208fvlg6" path="res://assetMantep/image/weapon/Axe by Quaternius - FkzZ6I1zjT.glb" id="1_4xfto"]
+
+[node name="Axe" type="Node3D" unique_id=1341345545]
+
+[node name="AxeModel" type="Node3D" parent="." unique_id=1028257493 instance=ExtResource("1_4xfto")]
+transform = Transform3D(0.017615885, -0.061712965, 0.94782966, -0.50091875, 0.80484277, 0.061712943, -0.80701303, -0.50091875, -0.01761596, 0.0076, 0.076, -0.00095)
+
+[node name="AxeGlint" type="OmniLight3D" parent="." unique_id=861503907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+light_color = Color(0.85, 0.92, 1, 1)
+light_energy = 0.5
+omni_range = 1.0

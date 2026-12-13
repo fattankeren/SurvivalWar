@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_foliage_lush.tres" id="1_fol_lush"]
+[ext_resource type="Material" path="res://assets/materials/mat_foliage_lime.tres" id="2_fol_lime"]
+[ext_resource type="Material" path="res://assets/materials/mat_flower_yellow.tres" id="3_fl_yellow"]
+[ext_resource type="Material" path="res://assets/materials/mat_flower_red.tres" id="4_fl_red"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_center"]
+material = ExtResource("1_fol_lush")
+radius = 0.65
+height = 1.15
+radial_segments = 12
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_left"]
+material = ExtResource("2_fol_lime")
+radius = 0.5
+height = 0.9
+radial_segments = 12
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_right"]
+material = ExtResource("1_fol_lush")
+radius = 0.52
+height = 0.95
+radial_segments = 12
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_blossom"]
+material = ExtResource("3_fl_yellow")
+radius = 0.08
+height = 0.16
+radial_segments = 8
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_blossom_red"]
+material = ExtResource("4_fl_red")
+radius = 0.08
+height = 0.16
+radial_segments = 8
+rings = 6
+
+[node name="BushStylized" type="Node3D"]
+
+[node name="Center" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("SphereMesh_center")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.4, 0.15)
+mesh = SubResource("SphereMesh_left")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.42, -0.1)
+mesh = SubResource("SphereMesh_right")
+
+[node name="Flower1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.85, 0.45)
+mesh = SubResource("SphereMesh_blossom")
+
+[node name="Flower2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.65, 0.4)
+mesh = SubResource("SphereMesh_blossom_red")
+
+[node name="Flower3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.5, 0.35)
+mesh = SubResource("SphereMesh_blossom")
+

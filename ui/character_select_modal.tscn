@@ -1,0 +1,611 @@
+[gd_scene format=3 uid="uid://dxom1ghff5wtk"]
+
+[ext_resource type="Script" path="res://scripts/character_select_modal.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://1hw8kyxekn6f" path="res://assets/ui/buttonbaru/btn_close.png" id="2_close"]
+[ext_resource type="Texture2D" uid="uid://bnmimj8da52r2" path="res://assets/ui/buttonbaru/btn_close_pressed.png" id="3_close_pressed"]
+[ext_resource type="FontFile" uid="uid://crv00e5vyje1r" path="res://assets/fonts/Square-Black.ttf" id="4_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
+bg_color = Color(0.06, 0.08, 0.11, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.28, 0.38, 0.85)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_active"]
+bg_color = Color(0.12, 0.38, 0.68, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.65, 0.95, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_inactive"]
+bg_color = Color(0.08, 0.1, 0.14, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.18, 0.22, 0.28, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_preview_card"]
+bg_color = Color(0.04, 0.05, 0.07, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.18, 0.24, 0.32, 0.7)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dais"]
+albedo_color = Color(0.15, 0.18, 0.22, 1)
+metallic = 0.2
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dais"]
+material = SubResource("StandardMaterial3D_dais")
+top_radius = 0.75
+bottom_radius = 0.82
+height = 0.06
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_apply"]
+bg_color = Color(0.12, 0.55, 0.85, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.75, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.1, 0.4, 0.7, 0.4)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_apply_hover"]
+bg_color = Color(0.18, 0.65, 0.98, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.85, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.2, 0.55, 0.9, 0.6)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_apply_pressed"]
+bg_color = Color(0.08, 0.42, 0.7, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arrow_btn"]
+bg_color = Color(0.12, 0.16, 0.22, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.32, 0.42, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_box"]
+bg_color = Color(0.07, 0.09, 0.12, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.16, 0.22, 0.3, 0.7)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="CharacterSelectModal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.05, 0.85)
+
+[node name="Panel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(1140, 620)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -570.0
+offset_top = -310.0
+offset_right = 570.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="TitleVBox" type="VBoxContainer" parent="Panel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox/Header/TitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 24
+text = "BARAK PAHLAWAN & KUSTOMISASI"
+
+[node name="Subtitle" type="Label" parent="Panel/Margin/VBox/Header/TitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.65, 0.75, 1)
+theme_override_font_sizes/font_size = 13
+text = "Ganti karakter lengkap atau rakit perlengkapan bagian tubuh secara modular"
+
+[node name="CloseBtn" type="TextureButton" parent="Panel/Margin/VBox/Header"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture_normal = ExtResource("2_close")
+texture_pressed = ExtResource("3_close_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TabBar" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TabSelect" type="Button" parent="Panel/Margin/VBox/TabBar"]
+custom_minimum_size = Vector2(220, 42)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_active")
+text = "1. GANTI KARAKTER"
+
+[node name="TabEdit" type="Button" parent="Panel/Margin/VBox/TabBar"]
+custom_minimum_size = Vector2(220, 42)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_inactive")
+text = "2. EDIT MODULAR"
+
+[node name="ContentHBox" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="LeftPanel" type="PanelContainer" parent="Panel/Margin/VBox/ContentHBox"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_preview_card")
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/VBox/ContentHBox/LeftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PreviewContainer" type="SubViewportContainer" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox"]
+custom_minimum_size = Vector2(350, 270)
+layout_mode = 2
+size_flags_vertical = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox/PreviewContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(350, 270)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox/PreviewContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.99813, 0.06117, 0, -0.06117, 0.99813, 0, 1.08, 3.42)
+current = true
+fov = 42.0
+
+[node name="DirLight" type="DirectionalLight3D" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox/PreviewContainer/SubViewport"]
+transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 3, 2)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.2
+
+[node name="FillLight" type="OmniLight3D" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox/PreviewContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.2, 1.2)
+light_color = Color(0.4, 0.7, 1, 1)
+light_energy = 0.7
+omni_range = 4.0
+
+[node name="Dais" type="MeshInstance3D" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox/PreviewContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
+mesh = SubResource("CylinderMesh_dais")
+
+[node name="PreviewRig" type="Node3D" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox/PreviewContainer/SubViewport"]
+
+[node name="TouchArea" type="Control" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox/PreviewContainer"]
+layout_mode = 2
+mouse_default_cursor_shape = 13
+
+[node name="Hint" type="Label" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox/PreviewContainer/TouchArea"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.5, 0.6, 0.7, 0.7)
+theme_override_font_sizes/font_size = 11
+text = "< Geser mouse untuk memutar 360° >"
+alignment = 1
+
+[node name="InfoCard" type="MarginContainer" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox/InfoCard"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="CharName" type="Label" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox/InfoCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.2, 0.4, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 20
+text = "PUNK"
+
+[node name="CharTitle" type="Label" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox/InfoCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "[ CYBER REBEL ]"
+
+[node name="CharDesc" type="Label" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox/InfoCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.7, 0.78, 1)
+theme_override_font_sizes/font_size = 11
+text = "Street fighter tangguh dengan kelincahan tinggi."
+autowrap_mode = 3
+
+[node name="BtnApply" type="Button" parent="Panel/Margin/VBox/ContentHBox/LeftPanel/VBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_apply")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_apply_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_apply_pressed")
+text = "TERAPKAN KARAKTER"
+
+[node name="RightPanel" type="PanelContainer" parent="Panel/Margin/VBox/ContentHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_preview_card")
+
+[node name="SelectContent" type="MarginContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/SelectContent"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="CardsGrid" type="GridContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/SelectContent/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 3
+
+[node name="EditContent" type="MarginContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderLbl" type="Label" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.95, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 16
+text = "KUSTOMISASI BAGIAN TUBUH (MIX & MATCH)"
+
+[node name="HeadRow" type="PanelContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_box")
+
+[node name="HBox" type="HBoxContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/HeadRow"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SlotName" type="Label" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/HeadRow/HBox"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 14
+text = "   KEPALA"
+
+[node name="BtnPrevHead" type="Button" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/HeadRow/HBox"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_btn")
+text = "<"
+
+[node name="Value" type="Label" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/HeadRow/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 15
+text = "Punk"
+alignment = 1
+
+[node name="BtnNextHead" type="Button" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/HeadRow/HBox"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_btn")
+text = ">"
+
+[node name="BodyRow" type="PanelContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_box")
+
+[node name="HBox" type="HBoxContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/BodyRow"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SlotName" type="Label" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/BodyRow/HBox"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 14
+text = "   BADAN"
+
+[node name="BtnPrevBody" type="Button" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/BodyRow/HBox"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_btn")
+text = "<"
+
+[node name="Value" type="Label" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/BodyRow/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 15
+text = "Punk"
+alignment = 1
+
+[node name="BtnNextBody" type="Button" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/BodyRow/HBox"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_btn")
+text = ">"
+
+[node name="LegsRow" type="PanelContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_box")
+
+[node name="HBox" type="HBoxContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/LegsRow"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SlotName" type="Label" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/LegsRow/HBox"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 14
+text = "   CELANA"
+
+[node name="BtnPrevLegs" type="Button" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/LegsRow/HBox"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_btn")
+text = "<"
+
+[node name="Value" type="Label" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/LegsRow/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 15
+text = "Punk"
+alignment = 1
+
+[node name="BtnNextLegs" type="Button" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/LegsRow/HBox"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_btn")
+text = ">"
+
+[node name="FeetRow" type="PanelContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_box")
+
+[node name="HBox" type="HBoxContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/FeetRow"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SlotName" type="Label" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/FeetRow/HBox"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 14
+text = "   SEPATU"
+
+[node name="BtnPrevFeet" type="Button" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/FeetRow/HBox"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_btn")
+text = "<"
+
+[node name="Value" type="Label" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/FeetRow/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 15
+text = "Punk"
+alignment = 1
+
+[node name="BtnNextFeet" type="Button" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/FeetRow/HBox"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_btn")
+text = ">"
+
+[node name="AccRow" type="PanelContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_box")
+
+[node name="HBox" type="HBoxContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/AccRow"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SlotName" type="Label" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/AccRow/HBox"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 14
+text = "   AKSESORI"
+
+[node name="BtnPrevAcc" type="Button" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/AccRow/HBox"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_btn")
+text = "<"
+
+[node name="Value" type="Label" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/AccRow/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 15
+text = "Tidak Ada"
+alignment = 1
+
+[node name="BtnNextAcc" type="Button" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/AccRow/HBox"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_btn")
+text = ">"
+
+[node name="Actions" type="HBoxContainer" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BtnRandom" type="Button" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/Actions"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.9, 0.75, 0.3, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_box")
+text = "🎲 ACAK / RANDOM"
+
+[node name="BtnReset" type="Button" parent="Panel/Margin/VBox/ContentHBox/RightPanel/EditContent/VBox/Actions"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.7, 0.75, 0.8, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot_box")
+text = "↺ RESET"

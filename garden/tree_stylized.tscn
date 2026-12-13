@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_wood_bark.tres" id="1_bark"]
+[ext_resource type="Material" path="res://assets/materials/mat_foliage_lush.tres" id="2_fol_lush"]
+[ext_resource type="Material" path="res://assets/materials/mat_foliage_lime.tres" id="3_fol_lime"]
+[ext_resource type="Material" path="res://assets/materials/mat_foliage_dark.tres" id="4_fol_dark"]
+[ext_resource type="Material" path="res://assets/materials/mat_flower_red.tres" id="5_apple"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trunk"]
+material = ExtResource("1_bark")
+top_radius = 0.22
+bottom_radius = 0.38
+height = 2.6
+radial_segments = 12
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_center"]
+material = ExtResource("2_fol_lush")
+radius = 1.35
+height = 2.4
+radial_segments = 14
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_left"]
+material = ExtResource("3_fol_lime")
+radius = 1.05
+height = 1.9
+radial_segments = 14
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_right"]
+material = ExtResource("4_fol_dark")
+radius = 1.15
+height = 2.0
+radial_segments = 14
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_top"]
+material = ExtResource("3_fol_lime")
+radius = 0.95
+height = 1.7
+radial_segments = 12
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_front"]
+material = ExtResource("2_fol_lush")
+radius = 0.85
+height = 1.5
+radial_segments = 12
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_fruit"]
+material = ExtResource("5_apple")
+radius = 0.1
+height = 0.2
+radial_segments = 8
+rings = 6
+
+[node name="TreeStylized" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("CylinderMesh_trunk")
+
+[node name="CanopyCenter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
+mesh = SubResource("SphereMesh_center")
+
+[node name="CanopyLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 2.7, 0.4)
+mesh = SubResource("SphereMesh_left")
+
+[node name="CanopyRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 2.8, -0.3)
+mesh = SubResource("SphereMesh_right")
+
+[node name="CanopyTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 3.8, 0.05)
+mesh = SubResource("SphereMesh_top")
+
+[node name="CanopyFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.5, 0.65)
+mesh = SubResource("SphereMesh_front")
+
+[node name="Fruit1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.6, 1.3)
+mesh = SubResource("SphereMesh_fruit")
+
+[node name="Fruit2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 2.5, 1.1)
+mesh = SubResource("SphereMesh_fruit")
+
+[node name="Fruit3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.7, -0.1)
+mesh = SubResource("SphereMesh_fruit")
+

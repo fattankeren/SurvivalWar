@@ -1,0 +1,1313 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay_scene.gd" id="1_game_script"]
+[ext_resource type="PackedScene" uid="uid://cq11coaj8gqu4" path="res://assetMantep/3d/street/Street Straight by Quaternius - UA4axT3nIQ.glb" id="2_street1"]
+[ext_resource type="PackedScene" uid="uid://fmbcld5lq81p" path="res://assetMantep/3d/street/Street Straight Crack by Quaternius - P4BaLlrAIM.glb" id="3_street_crack"]
+[ext_resource type="PackedScene" uid="uid://bueoj3fpq5klh" path="res://assetMantep/3d/street/Cross walk by Quaternius - 9zxw2NmVI6.glb" id="4_crosswalk"]
+[ext_resource type="PackedScene" uid="uid://dp4ynpk1w5emr" path="res://assetMantep/3d/obstacle/Barrier Single by Quaternius - wCUxgt2jSP.glb" id="5_barrier"]
+[ext_resource type="PackedScene" uid="uid://b53iko4cx0fwx" path="res://assetMantep/3d/obstacle/Road Cone by smallbigsquare - ZPhinXAGtY.glb" id="6_cone"]
+[ext_resource type="PackedScene" uid="uid://ogv27c6notek" path="res://assetMantep/3d/enemy/Zombie by Quaternius - VlXjG0N8Eg/Zombie_Basic.fbx" id="7_zombie"]
+[ext_resource type="PackedScene" path="res://scenes/characters/punk_player.tscn" id="8_player_model"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/roadside_segment_a.tscn" id="9_roadside_a"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/roadside_segment_b.tscn" id="10_roadside_b"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/roadside_segment_c.tscn" id="11_roadside_c"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/distant_hills.tscn" id="12_distant_hills"]
+[ext_resource type="PackedScene" path="res://scenes/garden/garden_particles.tscn" id="13_particles"]
+[ext_resource type="PackedScene" path="res://scenes/items/axe_stylized.tscn" id="14_axe"]
+[ext_resource type="Texture2D" uid="uid://bgajqgi2fx3aa" path="res://assetMantep/image/button/Button Spritesheets/buttons-spritesheet.png" id="15_btn_normal"]
+[ext_resource type="Texture2D" uid="uid://c4ppmgtn4me6w" path="res://assetMantep/image/button/Button Spritesheets/buttons-pressed-spritesheet.png" id="16_btn_pressed"]
+[ext_resource type="Texture2D" uid="uid://dembf6a3xoorf" path="res://assetMantep/image/button/Button Spritesheets/mouse-spritesheet.png" id="17_mouse"]
+[ext_resource type="Texture2D" uid="uid://c7d44118bi2r4" path="res://assets/ui/buttonbaru/btn_pause.png" id="19_btn_pause"]
+[ext_resource type="Texture2D" uid="uid://dxqct12owa1gu" path="res://assets/ui/buttonbaru/btn_pause_pressed.png" id="20_btn_pause_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/jelly/arrow_cluster_left.png" id="21_arrow_left"]
+[ext_resource type="Texture2D" path="res://assets/ui/jelly/arrow_cluster_left_pressed.png" id="22_arrow_left_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/jelly/arrow_cluster_right.png" id="23_arrow_right"]
+[ext_resource type="Texture2D" path="res://assets/ui/jelly/arrow_cluster_right_pressed.png" id="24_arrow_right_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/jelly/btn_circle_blank.png" id="25_btn_attack"]
+[ext_resource type="Texture2D" path="res://assets/ui/jelly/btn_circle_blank_pressed.png" id="26_btn_attack_pressed"]
+[ext_resource type="StyleBox" path="res://assets/ui/styles/style_jelly_btn_green.tres" id="27_style_jelly_green"]
+[ext_resource type="StyleBox" path="res://assets/ui/styles/style_jelly_btn_green_pressed.tres" id="28_style_jelly_green_pressed"]
+[ext_resource type="StyleBox" path="res://assets/ui/styles/style_jelly_btn_green_hover.tres" id="29_style_jelly_green_hover"]
+[ext_resource type="StyleBox" path="res://assets/ui/styles/style_jelly_btn_red.tres" id="30_style_jelly_red"]
+[ext_resource type="StyleBox" path="res://assets/ui/styles/style_jelly_btn_red_pressed.tres" id="31_style_jelly_red_pressed"]
+[ext_resource type="StyleBox" path="res://assets/ui/styles/style_jelly_btn_red_hover.tres" id="32_style_jelly_red_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/healthbar/hp_bar_under.png" id="33_hp_under"]
+[ext_resource type="Texture2D" path="res://assets/ui/healthbar/hp_bar_fill_inner.png" id="34_hp_fill"]
+[ext_resource type="Texture2D" path="res://assets/ui/healthbar/hp_bar_over.png" id="35_hp_over"]
+[ext_resource type="Texture2D" uid="uid://dlptx7dvdiawb" path="res://assets/ui/buttonbaru/btn_resume.png" id="36_btn_resume"]
+[ext_resource type="Texture2D" uid="uid://d4l738hns8rcb" path="res://assets/ui/buttonbaru/btn_resume_pressed.png" id="37_btn_resume_pressed"]
+[ext_resource type="Texture2D" uid="uid://cc78ertgkraqg" path="res://assets/ui/buttonbaru/btn_quit.png" id="38_btn_quit"]
+[ext_resource type="Texture2D" uid="uid://dpnc7g1mt1bg7" path="res://assets/ui/buttonbaru/btn_quit_pressed.png" id="39_btn_quit_pressed"]
+[ext_resource type="Texture2D" uid="uid://c4kxdx574chwd" path="res://assets/ui/buttonbaru/btn_next_stage.png" id="40_btn_next_stage"]
+[ext_resource type="Texture2D" uid="uid://0nuiakt5hp4v" path="res://assets/ui/buttonbaru/btn_next_stage_pressed.png" id="41_btn_next_stage_pressed"]
+[ext_resource type="Texture2D" uid="uid://cs3ewtrar0qiq" path="res://assets/ui/buttonbaru/btn_home.png" id="42_btn_home"]
+[ext_resource type="Texture2D" uid="uid://sj7rht7xl4vb" path="res://assets/ui/buttonbaru/btn_home_pressed.png" id="43_btn_home_pressed"]
+[ext_resource type="Texture2D" uid="uid://djfyxh5juxear" path="res://assets/ui/buttonbaru/btn_try_again.png" id="44_btn_try_again"]
+[ext_resource type="Texture2D" uid="uid://lnohf7j8fekx" path="res://assets/ui/buttonbaru/btn_try_again_pressed.png" id="45_btn_try_again_pressed"]
+[ext_resource type="Texture2D" uid="uid://c0ps25par1ekf" path="res://assets/ui/buttonbaru/btn_modal_home.png" id="46_btn_modal_home"]
+[ext_resource type="Texture2D" uid="uid://dirqh6qtp6o1x" path="res://assets/ui/buttonbaru/btn_modal_home_pressed.png" id="47_btn_modal_home_pressed"]
+[ext_resource type="FontFile" path="res://assets/fonts/Square-Black.ttf" id="48_font_square"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/icon_trophy.png" id="49_icon_trophy"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/icon_runner.png" id="50_icon_runner"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/icon_skull.png" id="51_icon_skull"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/kill_banner_bg.png" id="52_kill_banner_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/menus/panel_death.png" id="53_panel_death"]
+[ext_resource type="Texture2D" path="res://assets/ui/menus/panel_victory.png" id="54_panel_victory"]
+[ext_resource type="Texture2D" path="res://assets/ui/menus/panel_pause.png" id="55_panel_pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/menus/panel_stats_box.png" id="56_panel_stats_box"]
+[ext_resource type="Texture2D" path="res://assets/ui/menus/btn_worn_crimson.png" id="57_btn_worn_crimson"]
+[ext_resource type="Texture2D" path="res://assets/ui/menus/btn_worn_crimson_pressed.png" id="58_btn_worn_crimson_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/menus/btn_worn_gold.png" id="59_btn_worn_gold"]
+[ext_resource type="Texture2D" path="res://assets/ui/menus/btn_worn_gold_pressed.png" id="60_btn_worn_gold_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/menus/btn_worn_slate.png" id="61_btn_worn_slate"]
+[ext_resource type="Texture2D" path="res://assets/ui/menus/btn_worn_slate_pressed.png" id="62_btn_worn_slate_pressed"]
+[ext_resource type="Shader" path="res://assets/shaders/low_hp_vignette.gdshader" id="63_shader_vignette"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/skill_laser_ready.png" id="64_skill_laser_ready"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/skill_laser_normal.png" id="65_skill_laser_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/skill_laser_hover.png" id="66_skill_laser_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/skill_laser_pressed.png" id="67_skill_laser_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/skill_laser_disabled.png" id="68_skill_laser_disabled"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/cooldown_radial_mask.png" id="69_cooldown_radial"]
+
+[sub_resource type="FontVariation" id="FontVariation_kill_italic"]
+base_font = ExtResource("48_font_square")
+variation_transform = Transform2D(1, 0, 0.22, 1, 0, 0)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_war"]
+sky_top_color = Color(0.1, 0.15, 0.2, 1)
+sky_horizon_color = Color(0.24, 0.35, 0.4, 1)
+ground_bottom_color = Color(0.08, 0.1, 0.1, 1)
+ground_horizon_color = Color(0.2, 0.3, 0.32, 1)
+sun_angle_max = 24.0
+
+[sub_resource type="Sky" id="Sky_war"]
+sky_material = SubResource("ProceduralSkyMaterial_war")
+
+[sub_resource type="Environment" id="Environment_war"]
+background_mode = 2
+sky = SubResource("Sky_war")
+ambient_light_source = 2
+ambient_light_color = Color(0.3, 0.42, 0.48, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 2
+tonemap_exposure = 1.05
+glow_enabled = true
+glow_bloom = 0.08
+fog_enabled = true
+fog_light_color = Color(0.24, 0.36, 0.42, 1)
+fog_density = 0.0075
+fog_aerial_perspective = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shadow"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.04, 0.08, 0.04, 0.6)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_contact_shadow"]
+material = SubResource("StandardMaterial3D_shadow")
+top_radius = 0.55
+bottom_radius = 0.58
+height = 0.005
+radial_segments = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.05, 0.07, 0.10, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.20, 0.25, 0.32, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 8
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btn_a_normal"]
+atlas = ExtResource("15_btn_normal")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btn_a_pressed"]
+atlas = ExtResource("16_btn_pressed")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btn_d_normal"]
+atlas = ExtResource("15_btn_normal")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btn_d_pressed"]
+atlas = ExtResource("16_btn_pressed")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mouse_normal"]
+atlas = ExtResource("17_mouse")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mouse_lmb"]
+atlas = ExtResource("17_mouse")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_controls"]
+bg_color = Color(0.06, 0.08, 0.11, 0.90)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.20, 0.25, 0.32, 0.75)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.10, 0.14, 0.20, 0.92)
+border_width_top = 1
+border_color = Color(0.28, 0.38, 0.50, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 6
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pause"]
+texture = ExtResource("55_panel_pause")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_death"]
+texture = ExtResource("53_panel_death")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_victory"]
+texture = ExtResource("54_panel_victory")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_stats_box"]
+texture = ExtResource("56_panel_stats_box")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = ExtResource("63_shader_vignette")
+shader_parameter/vignette_color = Color(0.72, 0.04, 0.04, 1)
+shader_parameter/vignette_intensity = 0.0
+shader_parameter/pulse = 0.0
+
+[node name="GameplayScene" type="Node3D"]
+script = ExtResource("1_game_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_war")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.321394, 0.383022, 0, 0.766044, 0.642788, -0.5, -0.55667, 0.663414, 0, 15, 0)
+light_color = Color(0.82, 0.9, 0.98, 1)
+light_energy = 0.85
+shadow_enabled = true
+shadow_bias = 0.02
+shadow_blur = 1.8
+directional_shadow_mode = 2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 65.0
+
+[node name="DistantHills" parent="." instance=ExtResource("12_distant_hills")]
+
+[node name="GardenParticles" parent="." instance=ExtResource("13_particles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -15)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 3.8, 6)
+fov = 60.0
+
+[node name="Player" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="ContactShadow" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("CylinderMesh_contact_shadow")
+
+[node name="Model" parent="Player" instance=ExtResource("8_player_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="PlayerLight" type="OmniLight3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0.8)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 0.8
+omni_range = 3.5
+
+[node name="RightHand" type="BoneAttachment3D" parent="Player"]
+bone_name = "Wrist.R"
+use_external_skeleton = true
+external_skeleton = NodePath("../Model/Punk/CharacterArmature/Skeleton3D")
+
+[node name="Axe" parent="Player/RightHand" instance=ExtResource("14_axe")]
+transform = Transform3D(0, -0.0085, 0, 0.0085, 0, 0, 0, 0, 0.0085, 0, 0, 0)
+
+[node name="StreetTiles" type="Node3D" parent="."]
+
+[node name="Street1" parent="StreetTiles" instance=ExtResource("2_street1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.25, 0, 0, 5)
+
+[node name="Roadside1" parent="StreetTiles" instance=ExtResource("9_roadside_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="Street2" parent="StreetTiles" instance=ExtResource("3_street_crack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.25, 0, 0, -5)
+
+[node name="Roadside2" parent="StreetTiles" instance=ExtResource("10_roadside_b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+
+[node name="Street3" parent="StreetTiles" instance=ExtResource("2_street1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.25, 0, 0, -15)
+
+[node name="Roadside3" parent="StreetTiles" instance=ExtResource("11_roadside_c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+
+[node name="Street4" parent="StreetTiles" instance=ExtResource("2_street1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.25, 0, 0, -25)
+
+[node name="Roadside4" parent="StreetTiles" instance=ExtResource("9_roadside_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+
+[node name="Street5" parent="StreetTiles" instance=ExtResource("3_street_crack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.25, 0, 0, -35)
+
+[node name="Roadside5" parent="StreetTiles" instance=ExtResource("10_roadside_b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -35)
+
+[node name="Street6" parent="StreetTiles" instance=ExtResource("2_street1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.25, 0, 0, -45)
+
+[node name="Roadside6" parent="StreetTiles" instance=ExtResource("11_roadside_c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -45)
+
+[node name="Street7" parent="StreetTiles" instance=ExtResource("2_street1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.25, 0, 0, -55)
+
+[node name="Roadside7" parent="StreetTiles" instance=ExtResource("9_roadside_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -55)
+
+[node name="Street8" parent="StreetTiles" instance=ExtResource("2_street1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.25, 0, 0, -65)
+
+[node name="Roadside8" parent="StreetTiles" instance=ExtResource("10_roadside_b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -65)
+
+[node name="Street9" parent="StreetTiles" instance=ExtResource("3_street_crack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.25, 0, 0, -75)
+
+[node name="Roadside9" parent="StreetTiles" instance=ExtResource("11_roadside_c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -75)
+
+[node name="Street10" parent="StreetTiles" instance=ExtResource("2_street1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.25, 0, 0, -85)
+
+[node name="Roadside10" parent="StreetTiles" instance=ExtResource("9_roadside_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -85)
+
+[node name="Obstacles" type="Node3D" parent="StreetTiles"]
+
+[node name="Barrier1" parent="StreetTiles/Obstacles" instance=ExtResource("5_barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -8)
+
+[node name="Barrier2" parent="StreetTiles/Obstacles" instance=ExtResource("5_barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -18)
+
+[node name="RoadCone1" parent="StreetTiles/Obstacles" instance=ExtResource("6_cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -6)
+
+[node name="RoadCone2" parent="StreetTiles/Obstacles" instance=ExtResource("6_cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, -14)
+
+[node name="RoadCone3" parent="StreetTiles/Obstacles" instance=ExtResource("6_cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -22)
+
+[node name="Enemies" type="Node3D" parent="StreetTiles"]
+
+[node name="Zombie1" parent="StreetTiles/Enemies" instance=ExtResource("7_zombie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+
+[node name="Zombie2" parent="StreetTiles/Enemies" instance=ExtResource("7_zombie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -20)
+
+[node name="Zombie3" parent="StreetTiles/Enemies" instance=ExtResource("7_zombie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -28)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="LowHpVignette" type="ColorRect" parent="UI"]
+material = SubResource("ShaderMaterial_vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="HBoxContainer" parent="UI"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 76.0
+grow_horizontal = 2
+theme_override_constants/separation = 16
+
+[node name="HUDCluster" type="HBoxContainer" parent="UI/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 0
+
+[node name="ScoreSection" type="HBoxContainer" parent="UI/TopBar/HUDCluster"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TrophyIcon" type="TextureRect" parent="UI/TopBar/HUDCluster/ScoreSection"]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("49_icon_trophy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextGroup" type="VBoxContainer" parent="UI/TopBar/HUDCluster/ScoreSection"]
+layout_mode = 2
+theme_override_constants/separation = -4
+alignment = 1
+
+[node name="ScoreTitle" type="Label" parent="UI/TopBar/HUDCluster/ScoreSection/TextGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.81, 0.86, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 12
+text = "SCORE"
+
+[node name="ScoreValue" type="Label" parent="UI/TopBar/HUDCluster/ScoreSection/TextGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.98, 0.99, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="Divider" type="ColorRect" parent="UI/TopBar/HUDCluster"]
+custom_minimum_size = Vector2(2, 44)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.48, 0.52, 0.58, 0.45)
+
+[node name="DistSection" type="HBoxContainer" parent="UI/TopBar/HUDCluster"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="RunnerIcon" type="TextureRect" parent="UI/TopBar/HUDCluster/DistSection"]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("50_icon_runner")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextGroup" type="VBoxContainer" parent="UI/TopBar/HUDCluster/DistSection"]
+layout_mode = 2
+theme_override_constants/separation = -4
+alignment = 1
+
+[node name="DistTitle" type="Label" parent="UI/TopBar/HUDCluster/DistSection/TextGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.81, 0.86, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 12
+text = "DISTANCE"
+
+[node name="DistValue" type="Label" parent="UI/TopBar/HUDCluster/DistSection/TextGroup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.98, 0.99, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 32
+text = "0m"
+
+[node name="Spacer" type="Control" parent="UI/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PauseBtn" type="TextureButton" parent="UI/TopBar"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("19_btn_pause")
+texture_pressed = ExtResource("20_btn_pause_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="KillNotification" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 84.0
+offset_right = 284.0
+offset_bottom = 138.0
+pivot_offset = Vector2(0, 27)
+
+[node name="Bg" type="TextureRect" parent="UI/KillNotification"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("52_kill_banner_bg")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Center" type="CenterContainer" parent="UI/KillNotification"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBox" type="HBoxContainer" parent="UI/KillNotification/Center"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SkullIcon" type="TextureRect" parent="UI/KillNotification/Center/HBox"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("51_icon_skull")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KillLabel" type="Label" parent="UI/KillNotification/Center/HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.96, 0.96, 0.98, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 20
+text = "KILL"
+
+[node name="MultiplierLabel" type="Label" parent="UI/KillNotification/Center/HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.25, 0.25, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.02, 0.04, 0.95)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = SubResource("FontVariation_kill_italic")
+theme_override_font_sizes/font_size = 30
+text = "1x"
+
+[node name="ControlsCluster" type="MarginContainer" parent="UI"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -356.0
+offset_top = -106.0
+offset_right = -18.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Panel" type="PanelContainer" parent="UI/ControlsCluster"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_controls")
+
+[node name="Margin" type="MarginContainer" parent="UI/ControlsCluster/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="UI/ControlsCluster/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="DodgeGroup" type="HBoxContainer" parent="UI/ControlsCluster/Panel/Margin/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="LeftBox" type="VBoxContainer" parent="UI/ControlsCluster/Panel/Margin/HBox/DodgeGroup"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="BtnLeft" type="TextureButton" parent="UI/ControlsCluster/Panel/Margin/HBox/DodgeGroup/LeftBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+toggle_mode = true
+ignore_texture_size = true
+stretch_mode = 5
+texture_normal = SubResource("AtlasTexture_btn_a_normal")
+texture_pressed = SubResource("AtlasTexture_btn_a_pressed")
+
+[node name="LblLeft" type="Label" parent="UI/ControlsCluster/Panel/Margin/HBox/DodgeGroup/LeftBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.92, 0.8, 1)
+theme_override_font_sizes/font_size = 11
+text = "◀ A"
+horizontal_alignment = 1
+
+[node name="RightBox" type="VBoxContainer" parent="UI/ControlsCluster/Panel/Margin/HBox/DodgeGroup"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="BtnRight" type="TextureButton" parent="UI/ControlsCluster/Panel/Margin/HBox/DodgeGroup/RightBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+toggle_mode = true
+ignore_texture_size = true
+stretch_mode = 5
+texture_normal = SubResource("AtlasTexture_btn_d_normal")
+texture_pressed = SubResource("AtlasTexture_btn_d_pressed")
+
+[node name="LblRight" type="Label" parent="UI/ControlsCluster/Panel/Margin/HBox/DodgeGroup/RightBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.92, 0.8, 1)
+theme_override_font_sizes/font_size = 11
+text = "D ▶"
+horizontal_alignment = 1
+
+[node name="VSep" type="VSeparator" parent="UI/ControlsCluster/Panel/Margin/HBox"]
+layout_mode = 2
+
+[node name="AttackBox" type="VBoxContainer" parent="UI/ControlsCluster/Panel/Margin/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="BtnAttack" type="TextureButton" parent="UI/ControlsCluster/Panel/Margin/HBox/AttackBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(50, 46)
+layout_mode = 2
+toggle_mode = true
+ignore_texture_size = true
+stretch_mode = 5
+texture_normal = SubResource("AtlasTexture_mouse_normal")
+texture_pressed = SubResource("AtlasTexture_mouse_lmb")
+
+[node name="LblAttack" type="Label" parent="UI/ControlsCluster/Panel/Margin/HBox/AttackBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_font_sizes/font_size = 11
+text = "SLASH [LMB]"
+horizontal_alignment = 1
+
+[node name="VSep2" type="VSeparator" parent="UI/ControlsCluster/Panel/Margin/HBox"]
+layout_mode = 2
+
+[node name="SkillBox" type="VBoxContainer" parent="UI/ControlsCluster/Panel/Margin/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="BtnSkill" type="TextureButton" parent="UI/ControlsCluster/Panel/Margin/HBox/SkillBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+ignore_texture_size = true
+stretch_mode = 5
+texture_normal = ExtResource("64_skill_laser_ready")
+texture_pressed = ExtResource("67_skill_laser_pressed")
+texture_hover = ExtResource("66_skill_laser_hover")
+texture_disabled = ExtResource("68_skill_laser_disabled")
+
+[node name="CooldownProgress" type="TextureProgressBar" parent="UI/ControlsCluster/Panel/Margin/HBox/SkillBox/BtnSkill"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+fill_mode = 5
+nine_patch_stretch = true
+texture_progress = ExtResource("69_cooldown_radial")
+tint_progress = Color(0, 0, 0, 0.72)
+
+[node name="CooldownLabel" type="Label" parent="UI/ControlsCluster/Panel/Margin/HBox/SkillBox/BtnSkill"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 14
+text = "10.0s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LblSkill" type="Label" parent="UI/ControlsCluster/Panel/Margin/HBox/SkillBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "LASER [E]"
+horizontal_alignment = 1
+
+[node name="HealthContainer" type="Control" parent="UI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -176.0
+offset_top = -84.0
+offset_right = 176.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(176, 33)
+
+[node name="FrameUnder" type="TextureRect" parent="UI/HealthContainer"]
+layout_mode = 0
+offset_right = 352.0
+offset_bottom = 66.0
+texture = ExtResource("33_hp_under")
+
+[node name="GhostBar" type="TextureProgressBar" parent="UI/HealthContainer"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 18.0
+offset_right = 345.0
+offset_bottom = 43.0
+max_value = 10.0
+step = 0.01
+value = 10.0
+texture_progress = ExtResource("34_hp_fill")
+tint_progress = Color(1, 0.9, 0.5, 0.85)
+
+[node name="MainBar" type="TextureProgressBar" parent="UI/HealthContainer"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 18.0
+offset_right = 345.0
+offset_bottom = 43.0
+max_value = 10.0
+step = 0.01
+value = 10.0
+texture_progress = ExtResource("34_hp_fill")
+tint_progress = Color(0.18, 0.88, 0.38, 1)
+
+[node name="FrameOver" type="TextureRect" parent="UI/HealthContainer"]
+layout_mode = 0
+offset_right = 352.0
+offset_bottom = 66.0
+mouse_filter = 2
+texture = ExtResource("35_hp_over")
+
+[node name="ModalOverlay" type="ColorRect" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.06, 0.72)
+
+[node name="PauseModal" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -240.0
+offset_right = 240.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(240, 240)
+theme_override_styles/panel = SubResource("StyleBoxTexture_pause")
+
+[node name="Margin" type="MarginContainer" parent="UI/PauseModal"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 54
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 44
+
+[node name="VBox" type="VBoxContainer" parent="UI/PauseModal/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="UI/PauseModal/Margin/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.88, 0.9, 0.94, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_constants/shadow_offset_y = 2
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UI/PauseModal/Margin/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.48, 0.53, 0.62, 1)
+text = "// SYSTEM SUSPENDED //"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="UI/PauseModal/Margin/VBox"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="ResumeBtn" type="TextureButton" parent="UI/PauseModal/Margin/VBox"]
+custom_minimum_size = Vector2(260, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("61_btn_worn_slate")
+texture_pressed = ExtResource("62_btn_worn_slate_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/PauseModal/Margin/VBox/ResumeBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_y = 2
+text = "RESUME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartBtn" type="TextureButton" parent="UI/PauseModal/Margin/VBox"]
+custom_minimum_size = Vector2(260, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("61_btn_worn_slate")
+texture_pressed = ExtResource("62_btn_worn_slate_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/PauseModal/Margin/VBox/RestartBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_y = 2
+text = "RESTART"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HomeBtn" type="TextureButton" parent="UI/PauseModal/Margin/VBox"]
+custom_minimum_size = Vector2(260, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("61_btn_worn_slate")
+texture_pressed = ExtResource("62_btn_worn_slate_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/PauseModal/Margin/VBox/HomeBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.72, 0.76, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_y = 2
+text = "MAIN MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverModal" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -260.0
+offset_right = 280.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(280, 260)
+theme_override_styles/panel = SubResource("StyleBoxTexture_death")
+
+[node name="Margin" type="MarginContainer" parent="UI/GameOverModal"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 46
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 34
+
+[node name="VBox" type="VBoxContainer" parent="UI/GameOverModal/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="UI/GameOverModal/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(0.94, 0.18, 0.18, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_constants/shadow_offset_y = 2
+text = "YOU DIED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UI/GameOverModal/Margin/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.70, 0.74, 0.82, 1)
+text = "OVERWHELMED BY THE HORDE"
+horizontal_alignment = 1
+
+[node name="SpacerTop" type="Control" parent="UI/GameOverModal/Margin/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="StatsBox" type="PanelContainer" parent="UI/GameOverModal/Margin/VBox"]
+custom_minimum_size = Vector2(460, 118)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_stats_box")
+
+[node name="Margin" type="MarginContainer" parent="UI/GameOverModal/Margin/VBox/StatsBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+
+[node name="Grid" type="GridContainer" parent="UI/GameOverModal/Margin/VBox/StatsBox/Margin"]
+layout_mode = 2
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="CellScore" type="VBoxContainer" parent="UI/GameOverModal/Margin/VBox/StatsBox/Margin/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="UI/GameOverModal/Margin/VBox/StatsBox/Margin/Grid/CellScore"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.55, 0.6, 0.68, 1)
+text = "TOTAL SCORE"
+
+[node name="ScoreTxt" type="Label" parent="UI/GameOverModal/Margin/VBox/StatsBox/Margin/Grid/CellScore"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "0"
+
+[node name="CellKills" type="VBoxContainer" parent="UI/GameOverModal/Margin/VBox/StatsBox/Margin/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="UI/GameOverModal/Margin/VBox/StatsBox/Margin/Grid/CellKills"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.55, 0.6, 0.68, 1)
+text = "ZOMBIES ELIMINATED"
+
+[node name="KillsTxt" type="Label" parent="UI/GameOverModal/Margin/VBox/StatsBox/Margin/Grid/CellKills"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.94, 0.24, 0.24, 1)
+text = "0x"
+
+[node name="CellDist" type="VBoxContainer" parent="UI/GameOverModal/Margin/VBox/StatsBox/Margin/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="UI/GameOverModal/Margin/VBox/StatsBox/Margin/Grid/CellDist"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.55, 0.6, 0.68, 1)
+text = "DISTANCE TRAVELED"
+
+[node name="DistTxt" type="Label" parent="UI/GameOverModal/Margin/VBox/StatsBox/Margin/Grid/CellDist"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.45, 0.85, 0.95, 1)
+text = "0m"
+
+[node name="CellWave" type="VBoxContainer" parent="UI/GameOverModal/Margin/VBox/StatsBox/Margin/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="UI/GameOverModal/Margin/VBox/StatsBox/Margin/Grid/CellWave"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.55, 0.6, 0.68, 1)
+text = "STAGE RECORD"
+
+[node name="WaveTxt" type="Label" parent="UI/GameOverModal/Margin/VBox/StatsBox/Margin/Grid/CellWave"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.92, 0.75, 0.35, 1)
+text = "STAGE 1-1"
+
+[node name="SpacerMid" type="Control" parent="UI/GameOverModal/Margin/VBox"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+
+[node name="RetryBtn" type="TextureButton" parent="UI/GameOverModal/Margin/VBox"]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("57_btn_worn_crimson")
+texture_pressed = ExtResource("58_btn_worn_crimson_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/GameOverModal/Margin/VBox/RetryBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_y = 2
+text = "TRY AGAIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverHomeBtn" type="TextureButton" parent="UI/GameOverModal/Margin/VBox"]
+custom_minimum_size = Vector2(260, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("61_btn_worn_slate")
+texture_pressed = ExtResource("62_btn_worn_slate_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/GameOverModal/Margin/VBox/GameOverHomeBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.72, 0.76, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_y = 2
+text = "MAIN MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VictoryModal" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -270.0
+offset_right = 280.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(280, 270)
+theme_override_styles/panel = SubResource("StyleBoxTexture_victory")
+
+[node name="Margin" type="MarginContainer" parent="UI/VictoryModal"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 44
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 34
+
+[node name="VBox" type="VBoxContainer" parent="UI/VictoryModal/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="UI/VictoryModal/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(0.94, 0.78, 0.35, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_constants/shadow_offset_y = 2
+text = "VICTORY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UI/VictoryModal/Margin/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.82, 0.76, 0.6, 1)
+text = "OUTBREAK SUPPRESSED • ZONE SECURED"
+horizontal_alignment = 1
+
+[node name="Stars" type="Label" parent="UI/VictoryModal/Margin/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.96, 0.84, 0.36, 1)
+theme_override_colors/font_shadow_color = Color(0.3, 0.2, 0.05, 0.9)
+theme_override_constants/shadow_offset_y = 2
+text = "RATING: EXCELLENT // GRADE S"
+horizontal_alignment = 1
+
+[node name="RewardBox" type="PanelContainer" parent="UI/VictoryModal/Margin/VBox"]
+custom_minimum_size = Vector2(460, 118)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_stats_box")
+
+[node name="Margin" type="MarginContainer" parent="UI/VictoryModal/Margin/VBox/RewardBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+
+[node name="Grid" type="GridContainer" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin"]
+layout_mode = 2
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="CellScore" type="VBoxContainer" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid/CellScore"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.55, 0.6, 0.68, 1)
+text = "TOTAL SCORE"
+
+[node name="ScoreTxt" type="Label" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid/CellScore"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.95, 0.82, 0.35, 1)
+text = "0"
+
+[node name="CellKills" type="VBoxContainer" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid/CellKills"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.55, 0.6, 0.68, 1)
+text = "ZOMBIES ELIMINATED"
+
+[node name="KillsTxt" type="Label" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid/CellKills"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.94, 0.24, 0.24, 1)
+text = "0x"
+
+[node name="CellDist" type="VBoxContainer" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid/CellDist"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.55, 0.6, 0.68, 1)
+text = "DISTANCE TRAVELED"
+
+[node name="DistTxt" type="Label" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid/CellDist"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.45, 0.85, 0.95, 1)
+text = "0m"
+
+[node name="CellRewards" type="VBoxContainer" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid/CellRewards"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.55, 0.6, 0.68, 1)
+text = "MISSION REWARDS"
+
+[node name="RewardsHBox" type="HBoxContainer" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid/CellRewards"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="GoldReward" type="Label" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid/CellRewards/RewardsHBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.86, 0.25, 1)
+text = "+1,500 GOLD"
+
+[node name="ExpReward" type="Label" parent="UI/VictoryModal/Margin/VBox/RewardBox/Margin/Grid/CellRewards/RewardsHBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.45, 0.95, 0.45, 1)
+text = "+300 EXP"
+
+[node name="SpacerMid" type="Control" parent="UI/VictoryModal/Margin/VBox"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="PlayAgainBtn" type="TextureButton" parent="UI/VictoryModal/Margin/VBox"]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("59_btn_worn_gold")
+texture_pressed = ExtResource("60_btn_worn_gold_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/VictoryModal/Margin/VBox/PlayAgainBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.96, 0.85, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_y = 2
+text = "NEXT STAGE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VictoryHomeBtn" type="TextureButton" parent="UI/VictoryModal/Margin/VBox"]
+custom_minimum_size = Vector2(260, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("61_btn_worn_slate")
+texture_pressed = ExtResource("62_btn_worn_slate_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/VictoryModal/Margin/VBox/VictoryHomeBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("48_font_square")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.72, 0.76, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_y = 2
+text = "MAIN MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScreenFade" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Fade" type="ColorRect" parent="ScreenFade"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="UI/TopBar/PauseBtn" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="UI/PauseModal/Margin/VBox/ResumeBtn" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="UI/PauseModal/Margin/VBox/RestartBtn" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="UI/PauseModal/Margin/VBox/HomeBtn" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="UI/VictoryModal/Margin/VBox/PlayAgainBtn" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="UI/VictoryModal/Margin/VBox/VictoryHomeBtn" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="UI/GameOverModal/Margin/VBox/RetryBtn" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="UI/GameOverModal/Margin/VBox/GameOverHomeBtn" to="." method="_on_home_pressed"]

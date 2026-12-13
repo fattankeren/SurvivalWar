@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/city/distant_city_skyline.tscn" id="1_skyline"]
+
+[node name="DistantHills" type="Node3D"]
+
+[node name="DistantCitySkyline" parent="." instance=ExtResource("1_skyline")]

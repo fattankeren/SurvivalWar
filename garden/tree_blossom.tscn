@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_wood_bark.tres" id="1_bark"]
+[ext_resource type="Material" path="res://assets/materials/mat_foliage_pink.tres" id="2_pink"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trunk"]
+material = ExtResource("1_bark")
+top_radius = 0.2
+bottom_radius = 0.35
+height = 2.4
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_canopy_main"]
+material = ExtResource("2_pink")
+radius = 1.2
+height = 1.9
+radial_segments = 12
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_canopy_sub"]
+material = ExtResource("2_pink")
+radius = 0.85
+height = 1.4
+radial_segments = 10
+rings = 7
+
+[node name="TreeBlossom" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("CylinderMesh_trunk")
+
+[node name="CanopyMain" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+mesh = SubResource("SphereMesh_canopy_main")
+
+[node name="CanopyLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 2.3, 0.25)
+mesh = SubResource("SphereMesh_canopy_sub")
+
+[node name="CanopyRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.4, -0.2)
+mesh = SubResource("SphereMesh_canopy_sub")
+

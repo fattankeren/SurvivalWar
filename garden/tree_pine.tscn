@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_wood_bark.tres" id="1_bark"]
+[ext_resource type="Material" path="res://assets/materials/mat_foliage_dark.tres" id="2_dark"]
+[ext_resource type="Material" path="res://assets/materials/mat_foliage_lush.tres" id="3_lush"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trunk"]
+material = ExtResource("1_bark")
+top_radius = 0.18
+bottom_radius = 0.28
+height = 2.4
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tier1"]
+material = ExtResource("2_dark")
+top_radius = 0.4
+bottom_radius = 1.3
+height = 1.2
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tier2"]
+material = ExtResource("3_lush")
+top_radius = 0.25
+bottom_radius = 1.05
+height = 1.1
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tier3"]
+material = ExtResource("2_dark")
+top_radius = 0.1
+bottom_radius = 0.8
+height = 1.0
+radial_segments = 10
+
+[sub_resource type="PrismMesh" id="PrismMesh_top"]
+material = ExtResource("3_lush")
+size = Vector3(0.9, 0.9, 0.9)
+
+[node name="TreePine" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("CylinderMesh_trunk")
+
+[node name="Tier1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("CylinderMesh_tier1")
+
+[node name="Tier2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0)
+mesh = SubResource("CylinderMesh_tier2")
+
+[node name="Tier3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
+mesh = SubResource("CylinderMesh_tier3")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+mesh = SubResource("PrismMesh_top")
+

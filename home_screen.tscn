@@ -1,0 +1,286 @@
+[gd_scene format=3 uid="uid://dwy0ebxo4v8or"]
+
+[ext_resource type="Script" uid="uid://bo5sxl3gvnfa5" path="res://scripts/home_screen.gd" id="1_home_script"]
+[ext_resource type="PackedScene" path="res://scenes/garden_background.tscn" id="2_garden"]
+[ext_resource type="PackedScene" path="res://scenes/hero_rig.tscn" id="3_hero"]
+[ext_resource type="Texture2D" uid="uid://b2q1xa341k7pa" path="res://icon.svg" id="5_icon"]
+[ext_resource type="Texture2D" uid="uid://w73rj1dge56d" path="res://assets/ui/buttonbaru/btn_settings_round.png" id="6_btn_settings"]
+[ext_resource type="Texture2D" uid="uid://bkolvo3qf26ii" path="res://assets/ui/buttonbaru/btn_settings_round_pressed.png" id="7_btn_settings_pressed"]
+[ext_resource type="Texture2D" uid="uid://ddj13sbufx18a" path="res://assets/ui/jelly/star_arch_3gold.png" id="8_star_arch"]
+[ext_resource type="Texture2D" uid="uid://e336on721yww" path="res://assets/ui/buttonbaru/btn_play.png" id="9_btn_play"]
+[ext_resource type="Texture2D" uid="uid://drg66fth5em6t" path="res://assets/ui/buttonbaru/btn_play_pressed.png" id="10_btn_play_pressed"]
+[ext_resource type="Texture2D" uid="uid://1hw8kyxekn6f" path="res://assets/ui/buttonbaru/btn_close.png" id="11_btn_close"]
+[ext_resource type="Texture2D" uid="uid://bnmimj8da52r2" path="res://assets/ui/buttonbaru/btn_close_pressed.png" id="12_btn_close_pressed"]
+[ext_resource type="Texture2D" uid="uid://cs3ewtrar0qiq" path="res://assets/ui/buttonbaru/btn_home.png" id="13_btn_home"]
+[ext_resource type="Texture2D" uid="uid://sj7rht7xl4vb" path="res://assets/ui/buttonbaru/btn_home_pressed.png" id="14_btn_home_pressed"]
+[ext_resource type="Texture2D" uid="uid://dxw4g76ag1w1b" path="res://assets/ui/buttonbaru/btn_defend.png" id="15_btn_defend"]
+[ext_resource type="Texture2D" uid="uid://equmo5ogwh40" path="res://assets/ui/buttonbaru/btn_defend_pressed.png" id="16_btn_defend_pressed"]
+[ext_resource type="Texture2D" uid="uid://c5hruh0jn1xe0" path="res://assets/ui/buttonbaru/btn_inventory.png" id="17_btn_inventory"]
+[ext_resource type="Texture2D" uid="uid://c75dj2ig1engd" path="res://assets/ui/buttonbaru/btn_inventory_pressed.png" id="18_btn_inventory_pressed"]
+[ext_resource type="Texture2D" uid="uid://tlmw8cbf2tfv" path="res://assets/ui/buttonbaru/btn_mission.png" id="19_btn_mission"]
+[ext_resource type="Texture2D" uid="uid://drrdw73acfvmr" path="res://assets/ui/buttonbaru/btn_mission_pressed.png" id="20_btn_mission_pressed"]
+[ext_resource type="Texture2D" uid="uid://deol7erekfd8k" path="res://assets/ui/buttonbaru/btn_shop.png" id="21_btn_shop"]
+[ext_resource type="Texture2D" uid="uid://cys1vb2hn38us" path="res://assets/ui/buttonbaru/btn_shop_pressed.png" id="22_btn_shop_pressed"]
+[ext_resource type="Texture2D" uid="uid://hqm56kl8viao" path="res://assets/ui/buttonbaru/btn_ok.png" id="25_btn_ok"]
+[ext_resource type="Texture2D" uid="uid://pdsnc0jbkpaa" path="res://assets/ui/buttonbaru/btn_ok_pressed.png" id="26_btn_ok_pressed"]
+[ext_resource type="PackedScene" uid="uid://c6f2a8q3m4k1p" path="res://scenes/ui/level_select_modal.tscn" id="27_level_select_modal"]
+[ext_resource type="PackedScene" uid="uid://dxom1ghff5wtk" path="res://scenes/ui/character_select_modal.tscn" id="28_char_modal"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip"]
+bg_color = Color(0.06, 0.08, 0.11, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.18, 0.24, 0.32, 0.8)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.06, 0.08, 0.12, 0.92)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.34, 0.46, 0.85)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 14
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play_glow"]
+bg_color = Color(0.85, 0.55, 0.15, 0.12)
+corner_radius_top_left = 46
+corner_radius_top_right = 46
+corner_radius_bottom_right = 46
+corner_radius_bottom_left = 46
+shadow_color = Color(0.85, 0.55, 0.15, 0.25)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play_shadow"]
+bg_color = Color(0.02, 0.04, 0.06, 0.65)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bubble"]
+bg_color = Color(0.96, 0.96, 0.94, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.65, 0.7, 0.75, 0.9)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
+bg_color = Color(0.06, 0.08, 0.11, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.28, 0.36, 0.9)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 24
+
+[node name="HomeScreen" type="Node3D" unique_id=1319485424]
+script = ExtResource("1_home_script")
+
+[node name="GardenBackground" parent="." unique_id=1900959861 instance=ExtResource("2_garden")]
+
+[node name="HeroRig" parent="." unique_id=1566069295 instance=ExtResource("3_hero")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.08, 1.3)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1085227320]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 2, 5)
+fov = 52.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=753066082]
+
+[node name="DialogBubble" type="PanelContainer" parent="UI" unique_id=385610682]
+visible = false
+offset_left = 180.0
+offset_top = 260.0
+offset_right = 440.0
+offset_bottom = 330.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
+
+[node name="Margin" type="MarginContainer" parent="UI/DialogBubble" unique_id=1591125073]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Label" type="Label" parent="UI/DialogBubble/Margin" unique_id=10810928]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.16, 0.12, 1)
+theme_override_font_sizes/font_size = 14
+text = "Ready for battle, Commander!"
+autowrap_mode = 3
+
+[node name="ToastPanel" type="PanelContainer" parent="UI" unique_id=2080139799]
+modulate = Color(1, 1, 1, 0)
+z_index = 50
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 100.0
+offset_right = 260.0
+offset_bottom = 150.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_chip")
+
+[node name="ToastLabel" type="Label" parent="UI/ToastPanel" unique_id=1876445450]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.45, 1)
+theme_override_font_sizes/font_size = 15
+text = "Notice message"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsModal" type="PanelContainer" parent="UI" unique_id=1097873193]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -195.0
+offset_right = 230.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="Margin" type="MarginContainer" parent="UI/SettingsModal" unique_id=1005108804]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="UI/SettingsModal/Margin" unique_id=18850759]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="UI/SettingsModal/Margin/VBox" unique_id=1937096737]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/SettingsModal/Margin/VBox/Header" unique_id=1641276860]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "SYSTEM SETTINGS"
+
+[node name="Spacer" type="Control" parent="UI/SettingsModal/Margin/VBox/Header" unique_id=1142743045]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseBtn" type="TextureButton" parent="UI/SettingsModal/Margin/VBox/Header" unique_id=41163383]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+texture_normal = ExtResource("11_btn_close")
+texture_pressed = ExtResource("12_btn_close_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MusicHBox" type="HBoxContainer" parent="UI/SettingsModal/Margin/VBox" unique_id=1187428361]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/SettingsModal/Margin/VBox/MusicHBox" unique_id=2142494096]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="UI/SettingsModal/Margin/VBox/MusicHBox" unique_id=2123182270]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 80.0
+
+[node name="SfxHBox" type="HBoxContainer" parent="UI/SettingsModal/Margin/VBox" unique_id=1255094084]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/SettingsModal/Margin/VBox/SfxHBox" unique_id=1582291477]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Sound FX"
+
+[node name="SfxSlider" type="HSlider" parent="UI/SettingsModal/Margin/VBox/SfxHBox" unique_id=149571063]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 90.0
+
+[node name="GraphicsHBox" type="HBoxContainer" parent="UI/SettingsModal/Margin/VBox" unique_id=1968363729]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/SettingsModal/Margin/VBox/GraphicsHBox" unique_id=361540718]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Graphics"
+
+[node name="OptionBtn" type="OptionButton" parent="UI/SettingsModal/Margin/VBox/GraphicsHBox" unique_id=389273046]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 3
+popup/item_0/text = "High (Shadows & Glow)"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "Low"
+popup/item_2/id = 2
+
+[node name="DoneBtn" type="TextureButton" parent="UI/SettingsModal/Margin/VBox" unique_id=1626750235]
+custom_minimum_size = Vector2(170, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("25_btn_ok")
+texture_pressed = ExtResource("26_btn_ok_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="LevelSelectModal" parent="UI" unique_id=965918211 instance=ExtResource("27_level_select_modal")]
+visible = false
+
+[node name="CharacterSelectModal" parent="UI" unique_id=965918212 instance=ExtResource("28_char_modal")]
+visible = false
+
+[node name="ScreenFade" type="CanvasLayer" parent="." unique_id=2136645036]
+layer = 10
+
+[node name="Fade" type="ColorRect" parent="ScreenFade" unique_id=35262134]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="UI/SettingsModal/Margin/VBox/Header/CloseBtn" to="." method="_on_settings_close_pressed"]
+[connection signal="pressed" from="UI/SettingsModal/Margin/VBox/DoneBtn" to="." method="_on_settings_close_pressed"]

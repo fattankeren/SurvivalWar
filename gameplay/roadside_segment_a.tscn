@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_city_concrete.tres" id="1_concrete"]
+[ext_resource type="Material" path="res://assets/materials/mat_city_concrete_dark.tres" id="2_concrete_dark"]
+[ext_resource type="PackedScene" path="res://scenes/city/building_ruin_a.tscn" id="3_building_a"]
+[ext_resource type="PackedScene" path="res://scenes/city/building_ruin_b.tscn" id="4_building_b"]
+[ext_resource type="PackedScene" path="res://scenes/city/abandoned_car.tscn" id="5_car"]
+[ext_resource type="PackedScene" path="res://scenes/city/flickering_streetlight.tscn" id="6_light"]
+[ext_resource type="PackedScene" path="res://scenes/city/overgrown_root_arch.tscn" id="7_roots"]
+[ext_resource type="PackedScene" path="res://scenes/city/broken_street_sign.tscn" id="8_sign"]
+[ext_resource type="PackedScene" path="res://scenes/city/rubble_barrier.tscn" id="9_rubble"]
+[ext_resource type="Material" path="res://assets/materials/mat_city_asphalt_cracked.tres" id="10_asphalt"]
+[ext_resource type="PackedScene" path="res://scenes/city/electric_pole_standing.tscn" id="11_pole_standing"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sidewalk"]
+material = ExtResource("1_concrete")
+size = Vector2(24, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_curb"]
+material = ExtResource("2_concrete_dark")
+size = Vector3(0.24, 0.12, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_roadbed"]
+material = ExtResource("10_asphalt")
+size = Vector2(8.4, 10)
+
+[node name="RoadsideSegmentA" type="Node3D"]
+
+[node name="RoadBed" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.005, 0)
+mesh = SubResource("PlaneMesh_roadbed")
+
+[node name="SidewalkLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.05, 0)
+mesh = SubResource("PlaneMesh_sidewalk")
+
+[node name="SidewalkRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.05, 0)
+mesh = SubResource("PlaneMesh_sidewalk")
+
+[node name="CurbLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0.06, 0)
+mesh = SubResource("BoxMesh_curb")
+
+[node name="CurbRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0.06, 0)
+mesh = SubResource("BoxMesh_curb")
+
+[node name="BuildingLeft" parent="." instance=ExtResource("3_building_a")]
+transform = Transform3D(0.258819, 0, 0.965926, 0, 1, 0, -0.965926, 0, 0.258819, -8.6, 0.05, -0.5)
+
+[node name="StreetlightLeft" parent="." instance=ExtResource("6_light")]
+transform = Transform3D(-0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, -0.965926, -4.1, 0.05, 3.2)
+
+[node name="RootArchLeft" parent="." instance=ExtResource("7_roots")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.05, -3.2)
+
+[node name="StreetSignLeft" parent="." instance=ExtResource("8_sign")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -4.4, 0.05, 0.8)
+
+[node name="BuildingRight" parent="." instance=ExtResource("4_building_b")]
+transform = Transform3D(0.258819, 0, -0.965926, 0, 1, 0, 0.965926, 0, 0.258819, 8.8, 0.05, 0.6)
+
+[node name="CarRight" parent="." instance=ExtResource("5_car")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 4.8, 0.05, -1.5)
+
+[node name="ElectricPoleRight" parent="." instance=ExtResource("11_pole_standing")]
+transform = Transform3D(-0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, -0.965926, 4.4, 0.05, 2.8)
+
+[node name="RubbleRight" parent="." instance=ExtResource("9_rubble")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 4.8, 0.05, 2.6)

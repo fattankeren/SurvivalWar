@@ -1,0 +1,648 @@
+[gd_scene format=3 uid="uid://c6f2a8q3m4k1p"]
+
+[ext_resource type="Script" path="res://scripts/level_select_modal.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://1hw8kyxekn6f" path="res://assets/ui/buttonbaru/btn_close.png" id="2_close"]
+[ext_resource type="Texture2D" uid="uid://bnmimj8da52r2" path="res://assets/ui/buttonbaru/btn_close_pressed.png" id="3_close_pressed"]
+[ext_resource type="Texture2D" uid="uid://ddj13sbufx18a" path="res://assets/ui/jelly/star_arch_3gold.png" id="4_stars"]
+[ext_resource type="Texture2D" uid="uid://cwq3cftmgacgt" path="res://assets/ui/jelly/star_arch_3empty.png" id="5_stars_empty"]
+[ext_resource type="Texture2D" uid="uid://blrt4d5ndres1" path="res://assets/ui/hud/kill_banner_bg.png" id="6_btn_banner"]
+[ext_resource type="Texture2D" uid="uid://dxymu6d62r3fl" path="res://assets/ui/hud/icon_skull.png" id="7_icon_skull"]
+[ext_resource type="FontFile" uid="uid://crv00e5vyje1r" path="res://assets/fonts/Square-Black.ttf" id="8_font_square"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
+bg_color = Color(0.06, 0.08, 0.11, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.20, 0.25, 0.34, 0.85)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.75)
+shadow_size = 32
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_sep"]
+color = Color(0.18, 0.22, 0.28, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unlocked_card"]
+bg_color = Color(0.08, 0.11, 0.16, 0.96)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.45, 0.65, 0.85)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.12, 0.32, 0.55, 0.25)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_unlocked"]
+bg_color = Color(0.14, 0.34, 0.58, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_start"]
+texture = ExtResource("6_btn_banner")
+texture_margin_left = 32.0
+texture_margin_top = 8.0
+texture_margin_right = 32.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_start_hover"]
+texture = ExtResource("6_btn_banner")
+texture_margin_left = 32.0
+texture_margin_top = 8.0
+texture_margin_right = 32.0
+texture_margin_bottom = 8.0
+modulate_color = Color(1.2, 1.15, 1.15, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_start_pressed"]
+texture = ExtResource("6_btn_banner")
+texture_margin_left = 32.0
+texture_margin_top = 8.0
+texture_margin_right = 32.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.85, 0.8, 0.8, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_locked_card"]
+bg_color = Color(0.04, 0.05, 0.07, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.14, 0.17, 0.22, 0.6)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_locked"]
+bg_color = Color(0.12, 0.14, 0.18, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_locked"]
+bg_color = Color(0.09, 0.11, 0.14, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.16, 0.20, 0.26, 0.5)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="LevelSelectModal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.05, 0.85)
+
+[node name="Panel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(1120, 580)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = -290.0
+offset_right = 560.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="TitleVBox" type="VBoxContainer" parent="Panel/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox/Header/TitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "SELEKSI OPERASI // MISSION SELECT"
+
+[node name="Subtitle" type="Label" parent="Panel/Margin/VBox/Header/TitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.85, 1)
+theme_override_font_sizes/font_size = 12
+text = "CHAPTER 1: THE OUTBREAK // ELIMINASI 100 HOSTILE UNTUK MEMBUKA SEKTOR BERIKUTNYA"
+
+[node name="Spacer" type="Control" parent="Panel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseBtn" type="TextureButton" parent="Panel/Margin/VBox/Header"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("2_close")
+texture_pressed = ExtResource("3_close_pressed")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Divider" type="HSeparator" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_sep")
+
+[node name="CardsHBox" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="CardLevel1" type="PanelContainer" parent="Panel/Margin/VBox/CardsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_unlocked_card")
+
+[node name="Margin" type="MarginContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel1"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BadgeRow" type="HBoxContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox"]
+layout_mode = 2
+
+[node name="BadgePanel" type="PanelContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox/BadgeRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_unlocked")
+
+[node name="BadgeMargin" type="MarginContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox/BadgeRow/BadgePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 3
+
+[node name="BadgeLabel" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox/BadgeRow/BadgePanel/BadgeMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "DEPLOYABLE"
+
+[node name="Spacer" type="Control" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox/BadgeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DiffLabel" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox/BadgeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 11
+text = "CLASS: RECON"
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.65, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL 01"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "RUINED METROPOLIS"
+horizontal_alignment = 1
+
+[node name="GraphicCenter" type="CenterContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+
+[node name="Stars" type="TextureRect" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox/GraphicCenter"]
+custom_minimum_size = Vector2(140, 52)
+layout_mode = 2
+texture = ExtResource("4_stars")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InfoBox" type="VBoxContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Obj" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox/InfoBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "OBJECTIVE: 100 HOSTILES"
+horizontal_alignment = 1
+
+[node name="Cost" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox/InfoBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.78, 0.9, 1)
+theme_override_font_sizes/font_size = 11
+text = "COST: 5 STAMINA   |   REWARD: 500 CR"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Level1Btn" type="Button" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_start")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_start_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_start_pressed")
+
+[node name="Center" type="CenterContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox/Level1Btn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HBox" type="HBoxContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox/Level1Btn/Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox/Level1Btn/Center/HBox"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_icon_skull")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel1/Margin/VBox/Level1Btn/Center/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("8_font_square")
+theme_override_font_sizes/font_size = 15
+text = "DEPLOY // START"
+
+[node name="CardLevel2" type="PanelContainer" parent="Panel/Margin/VBox/CardsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_locked_card")
+
+[node name="Margin" type="MarginContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel2"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BadgeRow" type="HBoxContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox"]
+layout_mode = 2
+
+[node name="BadgePanel" type="PanelContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox/BadgeRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_locked")
+
+[node name="BadgeMargin" type="MarginContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox/BadgeRow/BadgePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 3
+
+[node name="BadgeLabel" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox/BadgeRow/BadgePanel/BadgeMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.6, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "RESTRICTED"
+
+[node name="Spacer" type="Control" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox/BadgeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DiffLabel" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox/BadgeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.54, 0.62, 1)
+theme_override_font_sizes/font_size = 11
+text = "CLASS: ASSAULT"
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.53, 0.6, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL 02"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.44, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+text = "PROYEK KONSTRUKSI"
+horizontal_alignment = 1
+
+[node name="GraphicCenter" type="CenterContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+
+[node name="Stars" type="TextureRect" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox/GraphicCenter"]
+modulate = Color(0.5, 0.55, 0.65, 0.35)
+custom_minimum_size = Vector2(140, 52)
+layout_mode = 2
+texture = ExtResource("5_stars_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InfoBox" type="VBoxContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Obj" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox/InfoBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.65, 0.35, 1)
+theme_override_font_sizes/font_size = 11
+text = "PREREQUISITE: CLEAR LEVEL 01"
+horizontal_alignment = 1
+
+[node name="Cost" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox/InfoBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.45, 0.52, 1)
+theme_override_font_sizes/font_size = 11
+text = "COST: 8 STAMINA   |   REWARD: 1,000 CR"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Level2Btn" type="Button" parent="Panel/Margin/VBox/CardsHBox/CardLevel2/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.46, 0.52, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_locked")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_locked")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_locked")
+text = "ACCESS LOCKED"
+
+[node name="CardLevel3" type="PanelContainer" parent="Panel/Margin/VBox/CardsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_locked_card")
+
+[node name="Margin" type="MarginContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel3"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BadgeRow" type="HBoxContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox"]
+layout_mode = 2
+
+[node name="BadgePanel" type="PanelContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox/BadgeRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_locked")
+
+[node name="BadgeMargin" type="MarginContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox/BadgeRow/BadgePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 3
+
+[node name="BadgeLabel" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox/BadgeRow/BadgePanel/BadgeMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.6, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "RESTRICTED"
+
+[node name="Spacer" type="Control" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox/BadgeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DiffLabel" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox/BadgeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.54, 0.62, 1)
+theme_override_font_sizes/font_size = 11
+text = "CLASS: SPEC OPS"
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.53, 0.6, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL 03"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.44, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+text = "THE CURSED WILDERNESS"
+horizontal_alignment = 1
+
+[node name="GraphicCenter" type="CenterContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+
+[node name="Stars" type="TextureRect" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox/GraphicCenter"]
+modulate = Color(0.5, 0.55, 0.65, 0.35)
+custom_minimum_size = Vector2(140, 52)
+layout_mode = 2
+texture = ExtResource("5_stars_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InfoBox" type="VBoxContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Obj" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox/InfoBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.65, 0.35, 1)
+theme_override_font_sizes/font_size = 11
+text = "PREREQUISITE: CLEAR LEVEL 02"
+horizontal_alignment = 1
+
+[node name="Cost" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox/InfoBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.45, 0.52, 1)
+theme_override_font_sizes/font_size = 11
+text = "COST: 10 STAMINA   |   REWARD: 2,000 CR"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Level3Btn" type="Button" parent="Panel/Margin/VBox/CardsHBox/CardLevel3/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.46, 0.52, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_locked")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_locked")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_locked")
+text = "ACCESS LOCKED"
+
+[node name="CardLevel4" type="PanelContainer" parent="Panel/Margin/VBox/CardsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_locked_card")
+
+[node name="Margin" type="MarginContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel4"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BadgeRow" type="HBoxContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox"]
+layout_mode = 2
+
+[node name="BadgePanel" type="PanelContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox/BadgeRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_locked")
+
+[node name="BadgeMargin" type="MarginContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox/BadgeRow/BadgePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 3
+
+[node name="BadgeLabel" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox/BadgeRow/BadgePanel/BadgeMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.6, 0.68, 1)
+theme_override_font_sizes/font_size = 11
+text = "RESTRICTED"
+
+[node name="Spacer" type="Control" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox/BadgeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DiffLabel" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox/BadgeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.54, 0.62, 1)
+theme_override_font_sizes/font_size = 11
+text = "CLASS: NIGHTMARE"
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.53, 0.6, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL 04"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.44, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+text = "BIOHAZARD LAB"
+horizontal_alignment = 1
+
+[node name="GraphicCenter" type="CenterContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+
+[node name="Stars" type="TextureRect" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox/GraphicCenter"]
+modulate = Color(0.5, 0.55, 0.65, 0.35)
+custom_minimum_size = Vector2(140, 52)
+layout_mode = 2
+texture = ExtResource("5_stars_empty")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InfoBox" type="VBoxContainer" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Obj" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox/InfoBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.65, 0.35, 1)
+theme_override_font_sizes/font_size = 11
+text = "PREREQUISITE: CLEAR LEVEL 03"
+horizontal_alignment = 1
+
+[node name="Cost" type="Label" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox/InfoBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.45, 0.52, 1)
+theme_override_font_sizes/font_size = 11
+text = "COST: 15 STAMINA   |   REWARD: 5,000 CR"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Level4Btn" type="Button" parent="Panel/Margin/VBox/CardsHBox/CardLevel4/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.46, 0.52, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_locked")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_locked")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_locked")
+text = "ACCESS LOCKED"
+
+[node name="Footer" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Hint" type="Label" parent="Panel/Margin/VBox/Footer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.85, 1)
+theme_override_font_sizes/font_size = 12
+text = "INTEL: Sektor 1 siap dikerahkan. Selesaikan operasi pada zona aktif untuk membuka otorisasi sektor berikutnya."
+
+[node name="Spacer" type="Control" parent="Panel/Margin/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3

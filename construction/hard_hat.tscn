@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hw04s"]
+albedo_color = Color(1, 0.82, 0.1, 1)
+metallic = 0.1
+roughness = 0.35
+
+[sub_resource type="SphereMesh" id="SphereMesh_ckl7y"]
+material = SubResource("StandardMaterial3D_hw04s")
+radius = 0.16
+height = 0.16
+radial_segments = 12
+rings = 4
+is_hemisphere = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_y8pic"]
+material = SubResource("StandardMaterial3D_hw04s")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.025
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_12ib4"]
+material = SubResource("StandardMaterial3D_hw04s")
+size = Vector3(0.04, 0.03, 0.3)
+
+[node name="HardHat" type="Node3D" unique_id=1195707993]
+
+[node name="Dome" type="MeshInstance3D" parent="." unique_id=854232190]
+mesh = SubResource("SphereMesh_ckl7y")
+
+[node name="Brim" type="MeshInstance3D" parent="." unique_id=1938555853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+mesh = SubResource("CylinderMesh_y8pic")
+
+[node name="Ridge" type="MeshInstance3D" parent="." unique_id=933777983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, 0)
+mesh = SubResource("BoxMesh_12ib4")

@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7asts"]
+transparency = 1
+albedo_color = Color(0.05, 0.03, 0.02, 0.75)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ua3bg"]
+material = SubResource("StandardMaterial3D_7asts")
+size = Vector2(1, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bcsmp"]
+transparency = 1
+albedo_color = Color(0.35, 0.5, 0.25, 0.7)
+metallic = 0.1
+roughness = 0.1
+
+[sub_resource type="PrismMesh" id="PrismMesh_7bvn4"]
+material = SubResource("StandardMaterial3D_bcsmp")
+size = Vector3(0.04, 0.02, 0.03)
+
+[sub_resource type="PrismMesh" id="PrismMesh_i78e5"]
+material = SubResource("StandardMaterial3D_bcsmp")
+size = Vector3(0.04, 0.02, 0.03)
+
+[sub_resource type="PrismMesh" id="PrismMesh_j16f3"]
+material = SubResource("StandardMaterial3D_bcsmp")
+size = Vector3(0.04, 0.02, 0.03)
+
+[sub_resource type="PrismMesh" id="PrismMesh_g6lox"]
+material = SubResource("StandardMaterial3D_bcsmp")
+size = Vector3(0.04, 0.02, 0.03)
+
+[sub_resource type="PrismMesh" id="PrismMesh_jlvin"]
+material = SubResource("StandardMaterial3D_bcsmp")
+size = Vector3(0.04, 0.02, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ymci"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_k5rao"]
+material = SubResource("StandardMaterial3D_3ymci")
+radius = 0.07
+height = 0.14
+radial_segments = 6
+rings = 4
+
+[sub_resource type="Gradient" id="Gradient_tki1l"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 0.95, 0.55, 1, 0.9, 0.15, 0.02, 0, 1, 0.5, 0.08, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xbpyd"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.85, 0.3, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_p3mii"]
+material = SubResource("StandardMaterial3D_xbpyd")
+radius = 0.012
+height = 0.024
+radial_segments = 4
+rings = 3
+
+[node name="MolotovFireZone" type="Node3D" unique_id=1178656202]
+
+[node name="Scorch" type="MeshInstance3D" parent="." unique_id=1604969282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("PlaneMesh_ua3bg")
+
+[node name="GlassShard0" type="MeshInstance3D" parent="." unique_id=1295249936]
+transform = Transform3D(0.46245366, 0, -0.88664347, 0, 1, 0, 0.88664347, 0, 0.46245366, 0.31591547, 0.015, 0.24811341)
+mesh = SubResource("PrismMesh_7bvn4")
+
+[node name="GlassShard1" type="MeshInstance3D" parent="." unique_id=2146038749]
+transform = Transform3D(-0.9552732, 0, -0.29572478, 0, 1, 0, 0.29572478, 0, -0.9552732, -0.181926, 0.015, -0.72303516)
+mesh = SubResource("PrismMesh_i78e5")
+
+[node name="GlassShard2" type="MeshInstance3D" parent="." unique_id=1992629076]
+transform = Transform3D(-0.85015064, 0, 0.52653956, 0, 1, 0, -0.52653956, 0, -0.85015064, 0.30165577, 0.015, 0.30588236)
+mesh = SubResource("PrismMesh_j16f3")
+
+[node name="GlassShard3" type="MeshInstance3D" parent="." unique_id=454942689]
+transform = Transform3D(0.46844453, 0, 0.8834929, 0, 1, 0, -0.8834929, 0, 0.46844453, 0.1468042, 0.015, -0.01955731)
+mesh = SubResource("PrismMesh_g6lox")
+
+[node name="GlassShard4" type="MeshInstance3D" parent="." unique_id=1960594470]
+transform = Transform3D(0.54391026, 0, -0.8391434, 0, 1, 0, 0.8391434, 0, 0.54391026, 0.0026254458, 0.015, 0.43764323)
+mesh = SubResource("PrismMesh_jlvin")
+
+[node name="Fire" type="CPUParticles3D" parent="." unique_id=2024134595]
+amount = 90
+lifetime = 0.75
+mesh = SubResource("SphereMesh_k5rao")
+emission_shape = 3
+emission_box_extents = Vector3(0.42, 0.04, 1.5)
+direction = Vector3(0, 1, 0)
+spread = 15.0
+gravity = Vector3(0, 0.8, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.4
+scale_amount_min = 0.8
+scale_amount_max = 1.7
+color_ramp = SubResource("Gradient_tki1l")
+
+[node name="Embers" type="CPUParticles3D" parent="." unique_id=91899730]
+amount = 30
+lifetime = 1.3
+mesh = SubResource("SphereMesh_p3mii")
+emission_shape = 3
+emission_box_extents = Vector3(0.45, 0.05, 1.5)
+direction = Vector3(0, 1, 0)
+spread = 35.0
+gravity = Vector3(0, 0.4, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.2
+
+[node name="FireLightFront" type="OmniLight3D" parent="." unique_id=1146915804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.8)
+light_color = Color(1, 0.5, 0.15, 1)
+light_energy = 2.2
+omni_range = 2.6
+
+[node name="FireLightBack" type="OmniLight3D" parent="." unique_id=1488051988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.8)
+light_color = Color(1, 0.45, 0.12, 1)
+light_energy = 2.2
+omni_range = 2.6

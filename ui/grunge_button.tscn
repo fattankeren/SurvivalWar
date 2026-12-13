@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://c5p7lax2w4m1q"]
+
+[ext_resource type="Script" path="res://scripts/grunge_button.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://blrt4d5ndres1" path="res://assets/ui/hud/kill_banner_bg.png" id="2_banner"]
+[ext_resource type="Texture2D" uid="uid://dxymu6d62r3fl" path="res://assets/ui/hud/icon_skull.png" id="3_skull"]
+[ext_resource type="FontFile" uid="uid://crv00e5vyje1r" path="res://assets/fonts/Square-Black.ttf" id="4_font"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal"]
+texture = ExtResource("2_banner")
+texture_margin_left = 32.0
+texture_margin_top = 8.0
+texture_margin_right = 32.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hover"]
+texture = ExtResource("2_banner")
+texture_margin_left = 32.0
+texture_margin_top = 8.0
+texture_margin_right = 32.0
+texture_margin_bottom = 8.0
+modulate_color = Color(1.2, 1.15, 1.15, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pressed"]
+texture = ExtResource("2_banner")
+texture_margin_left = 32.0
+texture_margin_top = 8.0
+texture_margin_right = 32.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.85, 0.8, 0.8, 1)
+
+[node name="GrungeButton" type="Button"]
+custom_minimum_size = Vector2(240, 48)
+offset_right = 240.0
+offset_bottom = 48.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
+script = ExtResource("1_script")
+button_text = "DEPLOY // START"
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HBox" type="HBoxContainer" parent="Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Center/HBox"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_skull")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Center/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 15
+text = "DEPLOY // START"

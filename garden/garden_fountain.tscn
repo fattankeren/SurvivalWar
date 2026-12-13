@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_stone.tres" id="1_stone"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+material = ExtResource("1_stone")
+top_radius = 0.4
+bottom_radius = 0.5
+height = 0.12
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pillar"]
+material = ExtResource("1_stone")
+top_radius = 0.12
+bottom_radius = 0.15
+height = 0.55
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_basin"]
+material = ExtResource("1_stone")
+top_radius = 0.55
+bottom_radius = 0.35
+height = 0.18
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
+diffuse_mode = 1
+specular_mode = 1
+albedo_color = Color(0.2, 0.65, 0.85, 0.85)
+roughness = 0.1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_water"]
+material = SubResource("StandardMaterial3D_water")
+top_radius = 0.5
+bottom_radius = 0.48
+height = 0.04
+radial_segments = 16
+
+[node name="GardenFountain" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("CylinderMesh_base")
+
+[node name="Pillar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="Basin" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("CylinderMesh_basin")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+mesh = SubResource("CylinderMesh_water")
+

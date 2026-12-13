@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://c6f2a8q7d1k3e"]
+
+[ext_resource type="PackedScene" uid="uid://dtb0lvf1k8t7o" path="res://assetMantep/image/weapon/drillBuilder.glb" id="1_drill_glb"]
+[ext_resource type="Script" path="res://scripts/drill_weapon.gd" id="2_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.92, 0.35, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_spark"]
+material = SubResource("StandardMaterial3D_spark")
+radius = 0.06
+height = 0.12
+radial_segments = 4
+rings = 3
+
+[node name="Drill" type="Node3D"]
+script = ExtResource("2_script")
+
+[node name="DrillModel" parent="." instance=ExtResource("1_drill_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -3.6, -0.1)
+
+[node name="DrillGlint" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 0.4, 0.0)
+light_color = Color(1, 0.85, 0.3, 1)
+light_energy = 0.6
+omni_range = 1.2
+
+[node name="DrillSparks" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 0.4, 0.0)
+emitting = false
+amount = 24
+lifetime = 0.22
+explosiveness = 0.2
+randomness = 0.5
+mesh = SubResource("SphereMesh_spark")
+direction = Vector3(1, 0.4, 0)
+spread = 65.0
+gravity = Vector3(0, -15, 0)
+initial_velocity_min = 14.0
+initial_velocity_max = 28.0
+scale_amount_min = 0.6
+scale_amount_max = 1.4

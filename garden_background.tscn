@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_city_concrete.tres" id="1_concrete"]
+[ext_resource type="Material" path="res://assets/materials/mat_city_concrete_dark.tres" id="2_concrete_dark"]
+[ext_resource type="Material" path="res://assets/materials/mat_city_asphalt_cracked.tres" id="3_asphalt"]
+[ext_resource type="Material" path="res://assets/materials/mat_rusted_metal.tres" id="4_rust"]
+[ext_resource type="PackedScene" path="res://scenes/city/building_ruin_a.tscn" id="5_building_a"]
+[ext_resource type="PackedScene" path="res://scenes/city/building_ruin_b.tscn" id="6_building_b"]
+[ext_resource type="PackedScene" path="res://scenes/city/building_ruin_c.tscn" id="7_building_c"]
+[ext_resource type="PackedScene" path="res://scenes/city/abandoned_car.tscn" id="8_car"]
+[ext_resource type="PackedScene" path="res://scenes/city/flickering_streetlight.tscn" id="9_light"]
+[ext_resource type="PackedScene" path="res://scenes/city/overgrown_root_arch.tscn" id="10_roots"]
+[ext_resource type="PackedScene" path="res://scenes/city/broken_street_sign.tscn" id="11_sign"]
+[ext_resource type="PackedScene" path="res://scenes/city/rubble_barrier.tscn" id="12_rubble"]
+[ext_resource type="PackedScene" path="res://scenes/city/distant_city_skyline.tscn" id="13_skyline"]
+[ext_resource type="PackedScene" path="res://scenes/garden/garden_particles.tscn" id="14_dust"]
+[ext_resource type="PackedScene" path="res://scenes/city/electric_pole_standing.tscn" id="15_pole"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sun"]
+sky_top_color = Color(0.02, 0.04, 0.08, 1)
+sky_horizon_color = Color(0.08, 0.14, 0.22, 1)
+ground_bottom_color = Color(0.01, 0.02, 0.04, 1)
+ground_horizon_color = Color(0.04, 0.08, 0.12, 1)
+sun_angle_max = 24.0
+
+[sub_resource type="Sky" id="Sky_env"]
+sky_material = SubResource("ProceduralSkyMaterial_sun")
+
+[sub_resource type="Environment" id="Environment_sun"]
+background_mode = 2
+sky = SubResource("Sky_env")
+ambient_light_source = 2
+ambient_light_color = Color(0.12, 0.18, 0.28, 1)
+ambient_light_energy = 0.16
+tonemap_mode = 2
+tonemap_exposure = 0.90
+glow_enabled = true
+glow_bloom = 0.12
+fog_enabled = true
+fog_light_color = Color(0.06, 0.11, 0.17, 1)
+fog_density = 0.013
+fog_aerial_perspective = 0.4
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_asphalt_deck"]
+material = ExtResource("3_asphalt")
+size = Vector2(26, 12)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hero_plaza"]
+material = ExtResource("1_concrete")
+top_radius = 2.4
+bottom_radius = 2.6
+height = 0.12
+radial_segments = 24
+
+[sub_resource type="TorusMesh" id="TorusMesh_curb"]
+material = ExtResource("2_concrete_dark")
+inner_radius = 2.45
+outer_radius = 2.65
+rings = 32
+ring_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_guardrail"]
+material = ExtResource("2_concrete_dark")
+size = Vector3(22.0, 0.65, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lower_ground"]
+material = ExtResource("2_concrete_dark")
+size = Vector3(80, 1, 60)
+
+[node name="GardenBackground" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sun")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.321394, 0.383022, 0, 0.766044, 0.642788, -0.5, -0.55667, 0.663414, 0, 15, 0)
+light_color = Color(0.55, 0.72, 0.9, 1)
+light_energy = 0.35
+shadow_enabled = true
+shadow_bias = 0.02
+shadow_blur = 1.8
+directional_shadow_mode = 2
+directional_shadow_split_1 = 0.15
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 45.0
+
+[node name="HeroRimLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 2.2, 2.9)
+light_color = Color(0.7, 0.92, 1, 1)
+light_energy = 0.12
+omni_range = 4.5
+omni_attenuation = 1.2
+
+[node name="HighwayOverlook" type="Node3D" parent="."]
+
+[node name="AsphaltDeck" type="MeshInstance3D" parent="HighwayOverlook"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_asphalt_deck")
+
+[node name="HeroPlaza" type="MeshInstance3D" parent="HighwayOverlook"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.05, 1.3)
+mesh = SubResource("CylinderMesh_hero_plaza")
+
+[node name="PlazaCurb" type="MeshInstance3D" parent="HighwayOverlook"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.06, 1.3)
+mesh = SubResource("TorusMesh_curb")
+
+[node name="GuardrailBack" type="MeshInstance3D" parent="HighwayOverlook"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0.32, -4.6)
+mesh = SubResource("BoxMesh_guardrail")
+
+[node name="LowerCityGround" type="MeshInstance3D" parent="HighwayOverlook"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, -30)
+mesh = SubResource("BoxMesh_lower_ground")
+
+[node name="PropsForeground" type="Node3D" parent="."]
+
+[node name="FlickeringStreetlight" parent="PropsForeground" instance=ExtResource("9_light")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -3.8, 0, 0.2)
+
+[node name="CarWreckLeft" parent="PropsForeground" instance=ExtResource("8_car")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -4.6, 0, -2.0)
+
+[node name="RootArchPlatform" parent="PropsForeground" instance=ExtResource("10_roots")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -4.2, 0, -0.4)
+
+[node name="BrokenSign" parent="PropsForeground" instance=ExtResource("11_sign")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -3.6, 0, -0.8)
+
+[node name="ElectricPoleLeft" parent="PropsForeground" instance=ExtResource("15_pole")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -5.4, 0, -1.0)
+
+[node name="RubbleLeft" parent="PropsForeground" instance=ExtResource("12_rubble")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -3.6)
+
+[node name="RubbleRight" parent="PropsForeground" instance=ExtResource("12_rubble")]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 2.8, 0, -4.0)
+
+[node name="CityMidground" type="Node3D" parent="."]
+
+[node name="BuildingLeftBack" parent="CityMidground" instance=ExtResource("5_building_a")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -7.5, -1.5, -11.0)
+
+[node name="BuildingCenterNeon" parent="CityMidground" instance=ExtResource("6_building_b")]
+transform = Transform3D(0.996195, 0, 0.0871557, 0, 1, 0, -0.0871557, 0, 0.996195, 0.5, -1.8, -13.5)
+
+[node name="BuildingRight" parent="CityMidground" instance=ExtResource("6_building_b")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 7.5, -1.5, -10.0)
+
+[node name="BuildingTower" parent="CityMidground" instance=ExtResource("7_building_c")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 12.0, -1.5, -14.0)
+
+[node name="DistantSkyline" parent="." instance=ExtResource("13_skyline")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 2, -2, 38)
+
+[node name="GardenParticles" parent="." instance=ExtResource("14_dust")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.2, -1.5)

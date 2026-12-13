@@ -1,0 +1,174 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hb7in"]
+albedo_color = Color(0.08, 0.08, 0.1, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8x4cw"]
+material = SubResource("StandardMaterial3D_hb7in")
+top_radius = 0.021
+bottom_radius = 0.023
+height = 0.26
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_se5mb"]
+albedo_color = Color(1, 0.25, 0.55, 1)
+roughness = 0.3
+emission_enabled = true
+emission = Color(1, 0.2, 0.5, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_8r8ln"]
+material = SubResource("StandardMaterial3D_se5mb")
+inner_radius = 0.019
+outer_radius = 0.026
+rings = 12
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_rp8bq"]
+material = SubResource("StandardMaterial3D_se5mb")
+inner_radius = 0.019
+outer_radius = 0.026
+rings = 12
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_gdjct"]
+material = SubResource("StandardMaterial3D_se5mb")
+inner_radius = 0.019
+outer_radius = 0.026
+rings = 12
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_fgp0h"]
+material = SubResource("StandardMaterial3D_se5mb")
+inner_radius = 0.019
+outer_radius = 0.026
+rings = 12
+ring_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5j8ef"]
+albedo_color = Color(0.75, 0.58, 0.22, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wq1cj"]
+material = SubResource("StandardMaterial3D_5j8ef")
+top_radius = 0.026
+bottom_radius = 0.026
+height = 0.03
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pxkf3"]
+material = SubResource("StandardMaterial3D_5j8ef")
+top_radius = 0.055
+bottom_radius = 0.055
+height = 0.014
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_sufk6"]
+material = SubResource("StandardMaterial3D_5j8ef")
+size = Vector3(0.036, 0.04, 0.014)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_twlx1"]
+albedo_color = Color(0.83, 0.86, 0.9, 1)
+metallic = 0.9
+roughness = 0.22
+
+[sub_resource type="BoxMesh" id="BoxMesh_bkqgx"]
+material = SubResource("StandardMaterial3D_twlx1")
+size = Vector3(0.032, 0.22, 0.008)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sbfwn"]
+material = SubResource("StandardMaterial3D_se5mb")
+size = Vector3(0.004, 0.22, 0.009)
+
+[sub_resource type="BoxMesh" id="BoxMesh_apxp0"]
+material = SubResource("StandardMaterial3D_twlx1")
+size = Vector3(0.032, 0.22, 0.008)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ukvlv"]
+material = SubResource("StandardMaterial3D_se5mb")
+size = Vector3(0.004, 0.22, 0.009)
+
+[sub_resource type="BoxMesh" id="BoxMesh_274d8"]
+material = SubResource("StandardMaterial3D_twlx1")
+size = Vector3(0.032, 0.22, 0.008)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x2y44"]
+material = SubResource("StandardMaterial3D_se5mb")
+size = Vector3(0.004, 0.22, 0.009)
+
+[sub_resource type="PrismMesh" id="PrismMesh_np6u8"]
+material = SubResource("StandardMaterial3D_twlx1")
+left_to_right = 1.0
+size = Vector3(0.032, 0.08, 0.008)
+
+[node name="Katana" type="Node3D" unique_id=1695269498]
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=2062923124]
+mesh = SubResource("CylinderMesh_8x4cw")
+
+[node name="Wrap0" type="MeshInstance3D" parent="." unique_id=1071353819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, 0)
+mesh = SubResource("TorusMesh_8r8ln")
+
+[node name="Wrap1" type="MeshInstance3D" parent="." unique_id=1950320406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
+mesh = SubResource("TorusMesh_rp8bq")
+
+[node name="Wrap2" type="MeshInstance3D" parent="." unique_id=1136382653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("TorusMesh_gdjct")
+
+[node name="Wrap3" type="MeshInstance3D" parent="." unique_id=1359047492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = SubResource("TorusMesh_fgp0h")
+
+[node name="Pommel" type="MeshInstance3D" parent="." unique_id=903087451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.145, 0)
+mesh = SubResource("CylinderMesh_wq1cj")
+
+[node name="Tsuba" type="MeshInstance3D" parent="." unique_id=730634873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.137, 0)
+mesh = SubResource("CylinderMesh_pxkf3")
+
+[node name="Habaki" type="MeshInstance3D" parent="." unique_id=1344792144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.164, 0)
+mesh = SubResource("BoxMesh_sufk6")
+
+[node name="Blade0" type="MeshInstance3D" parent="." unique_id=1504957909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.295, 0)
+mesh = SubResource("BoxMesh_bkqgx")
+
+[node name="Edge" type="MeshInstance3D" parent="Blade0" unique_id=1781259129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017, 0, 0)
+mesh = SubResource("BoxMesh_sbfwn")
+
+[node name="Blade1" type="MeshInstance3D" parent="." unique_id=1965450884]
+transform = Transform3D(0.9986295, -0.05233596, 0, 0.05233596, 0.9986295, 0, 0, 0, 1, -0.006, 0.513, 0)
+mesh = SubResource("BoxMesh_apxp0")
+
+[node name="Edge" type="MeshInstance3D" parent="Blade1" unique_id=622521141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017, 0, 0)
+mesh = SubResource("BoxMesh_ukvlv")
+
+[node name="Blade2" type="MeshInstance3D" parent="." unique_id=2115978302]
+transform = Transform3D(0.9945219, -0.104528464, 0, 0.104528464, 0.9945219, 0, 0, 0, 1, -0.02, 0.73, 0)
+mesh = SubResource("BoxMesh_274d8")
+
+[node name="Edge" type="MeshInstance3D" parent="Blade2" unique_id=64685031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017, 0, 0)
+mesh = SubResource("BoxMesh_x2y44")
+
+[node name="Tip" type="MeshInstance3D" parent="." unique_id=969378979]
+transform = Transform3D(0.99026805, -0.1391731, 0, 0.1391731, 0.99026805, 0, 0, 0, 1, -0.032, 0.878, 0)
+mesh = SubResource("PrismMesh_np6u8")
+
+[node name="BladeGlint" type="OmniLight3D" parent="." unique_id=1340737423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.05)
+light_color = Color(1, 0.35, 0.6, 1)
+light_energy = 0.6
+omni_range = 1.0

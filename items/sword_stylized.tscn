@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dxxtg3ab6i0ct" path="res://assetMantep/image/weapon/Sword by MiniPoly - 9dLHuarJBM.glb" id="1_sword_glb"]
+
+[node name="Sword" type="Node3D"]
+
+[node name="SwordModel" parent="." instance=ExtResource("1_sword_glb")]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, -0.14, 0)
+
+[node name="BladeGlint" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.06)
+light_color = Color(0.75, 0.92, 1, 1)
+light_energy = 0.5
+omni_range = 1.0
